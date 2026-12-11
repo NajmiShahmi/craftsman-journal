@@ -1,5 +1,5 @@
-﻿# Craftsman Journal
-
+﻿# Dynamic 
+ 
 A runnable Laravel 13 learning application for the English-only Craftsman Hub course. The course website is a separate React application; this directory is the Laravel project taught in Lessons 1–14.
 
 This is a complete reference application, not fourteen historical snapshots. Explore its seed data, inspect each lesson's source files, and add isolated exercises under /lab. Authentication is included from the beginning so every entry has a real owner; Lesson 8 explains it.
