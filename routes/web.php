@@ -8,6 +8,29 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LabPageController;
 use App\Http\Controllers\LabFormController;
 use App\Http\Controllers\LabNoteController;
+use App\Http\Controllers\GameController;
+use App\Http\Controllers\GameQuestionController;
+
+// AESSS Games Module
+Route::get('/game', [GameController::class, 'instruction'])->name('game.instruction');
+
+Route::get('/game/play', [GameController::class, 'play'])->name('game.play');
+
+Route::post('/game/result', [GameController::class, 'result'])->name('game.result');
+
+// Admin Game Question CRUD
+Route::prefix('admin/questions')->name('admin.questions.')->group(function () {
+    Route::get('/', [GameQuestionController::class, 'index'])->name('index');
+    Route::get('/create', [GameQuestionController::class, 'create'])->name('create');
+    Route::post('/', [GameQuestionController::class, 'store'])->name('store');
+
+    // Edit and Update
+    Route::get('/{id}/edit', [GameQuestionController::class, 'edit'])->name('edit');
+    Route::put('/{id}', [GameQuestionController::class, 'update'])->name('update');
+
+    // Delete
+    Route::delete('/{id}', [GameQuestionController::class, 'destroy'])->name('destroy');
+});
 
 Route::redirect('/', '/posts');
 Route::middleware('guest')->group(function () {
