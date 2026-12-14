@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasColumn('game_results', 'result_message')) {
+        if (! Schema::hasColumn('game_results', 'result_message')) {
             Schema::table('game_results', function (Blueprint $table) {
                 $table->string('result_message')->nullable();
             });

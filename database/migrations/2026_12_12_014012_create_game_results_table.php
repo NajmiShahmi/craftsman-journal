@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasTable('game_results')) {
+        if (! Schema::hasTable('game_results')) {
             Schema::create('game_results', function (Blueprint $table) {
                 $table->id();
                 $table->integer('total_questions')->default(3);

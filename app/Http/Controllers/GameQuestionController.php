@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\GameQuestion;
@@ -33,8 +34,8 @@ class GameQuestionController extends Controller
             'option_two' => 'required|string|max:255',
             'image_one' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_two' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'correct_answer' => 'required|string|in:' .
-                $request->input('option_one') . ',' .
+            'correct_answer' => 'required|string|in:'.
+                $request->input('option_one').','.
                 $request->input('option_two'),
         ]);
 
@@ -57,8 +58,8 @@ class GameQuestionController extends Controller
             'option_two' => 'required|string|max:255',
             'image_one' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_two' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'correct_answer' => 'required|string|in:' .
-                $request->input('option_one') . ',' .
+            'correct_answer' => 'required|string|in:'.
+                $request->input('option_one').','.
                 $request->input('option_two'),
         ]);
 
