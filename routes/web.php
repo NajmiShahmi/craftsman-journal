@@ -1,13 +1,39 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GameController;
+use App\Http\Controllers\GameQuestionController;
+use App\Http\Controllers\LabFormController;
+use App\Http\Controllers\LabNoteController;
+use App\Http\Controllers\LabPageController;
 use App\Http\Controllers\PostController;
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LabPageController;
-use App\Http\Controllers\LabFormController;
-use App\Http\Controllers\LabNoteController;
+use Illuminate\Support\Facades\Schema;
+
+// AESSS Games Module
+Route::get('/game', [GameController::class, 'instruction'])->name('game.instruction');
+
+Route::get('/game/play', [GameController::class, 'play'])->name('game.play');
+
+Route::post('/game/result', [GameController::class, 'result'])->name('game.result');
+
+// Admin Game Question CRUD
+Route::prefix('admin/questions')->name('admin.questions.')->group(function () {
+    Route::get('/', [GameQuestionController::class, 'index'])->name('index');
+    Route::get('/create', [GameQuestionController::class, 'create'])->name('create');
+    Route::post('/', [GameQuestionController::class, 'store'])->name('store');
+
+    // Edit and Update
+    Route::get('/{id}/edit', [GameQuestionController::class, 'edit'])->name('edit');
+    Route::put('/{id}', [GameQuestionController::class, 'update'])->name('update');
+
+    // Delete
+    Route::delete('/{id}', [GameQuestionController::class, 'destroy'])->name('destroy');
+});
 
 Route::redirect('/', '/posts');
 Route::middleware('guest')->group(function () {
@@ -39,7 +65,7 @@ Route::middleware('auth')->group(function () {
 Route::resource('posts', PostController::class)->only(['index', 'show']);
 Route::get('/lab/hello/{name?}', function (string $name = 'Artisan') {
     return response()->json(['message' => "Hello, {$name}!"]);
-})->where('name', '[A-Za-z]+')->name('lab.hello');//............lesson 1
+})->where('name', '[A-Za-z]+')->name('lab.hello'); // ............lesson 1
 Route::get('/lab/posts', [LabPageController::class, 'index'])
     ->name('lab.posts.index');
 
@@ -54,9 +80,9 @@ Route::post('/lab/forms', [LabFormController::class, 'store'])
 Route::get('/lab/database', function () {
     return response()->json([
         'connection' => config('database.default'),
-        'users' => \App\Models\User::count(),
-        'posts' => \App\Models\Post::count(),
-        'summary_column' => \Illuminate\Support\Facades\Schema::hasColumn('posts', 'summary'),
+        'users' => User::count(),
+        'posts' => Post::count(),
+        'summary_column' => Schema::hasColumn('posts', 'summary'),
     ]);
 })->name('lab.database');
 Route::resource('lab/notes', LabNoteController::class)->names('lab.notes');
