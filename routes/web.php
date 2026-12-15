@@ -1,13 +1,17 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LabFormController;
+use App\Http\Controllers\LabNoteController;
+use App\Http\Controllers\LabPageController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ReportController;
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LabPageController;
-use App\Http\Controllers\LabFormController;
-use App\Http\Controllers\LabNoteController;
+use Illuminate\Support\Facades\Schema;
 
 Route::redirect('/', '/posts');
 Route::middleware('guest')->group(function () {
@@ -35,11 +39,14 @@ Route::middleware('auth')->group(function () {
     })->middleware('throttle:6,1')->name('verification.send');
     Route::get('/posts/{post}/attachment', [PostController::class, 'attachment'])->name('posts.attachment');
     Route::resource('posts', PostController::class)->except(['index', 'show']);
+
+    // AESSS Module 3: Reporting (create, read, update, delete)
+    Route::resource('reports', ReportController::class);
 });
 Route::resource('posts', PostController::class)->only(['index', 'show']);
 Route::get('/lab/hello/{name?}', function (string $name = 'Artisan') {
     return response()->json(['message' => "Hello, {$name}!"]);
-})->where('name', '[A-Za-z]+')->name('lab.hello');//............lesson 1
+})->where('name', '[A-Za-z]+')->name('lab.hello'); // ............lesson 1
 Route::get('/lab/posts', [LabPageController::class, 'index'])
     ->name('lab.posts.index');
 
@@ -54,9 +61,9 @@ Route::post('/lab/forms', [LabFormController::class, 'store'])
 Route::get('/lab/database', function () {
     return response()->json([
         'connection' => config('database.default'),
-        'users' => \App\Models\User::count(),
-        'posts' => \App\Models\Post::count(),
-        'summary_column' => \Illuminate\Support\Facades\Schema::hasColumn('posts', 'summary'),
+        'users' => User::count(),
+        'posts' => Post::count(),
+        'summary_column' => Schema::hasColumn('posts', 'summary'),
     ]);
 })->name('lab.database');
 Route::resource('lab/notes', LabNoteController::class)->names('lab.notes');
