@@ -232,3 +232,6 @@ Start with [student-hosting.md](docs/student-hosting.md) for free PHP hosting, p
 Official references: [Laravel 13](https://laravel.com/docs/13.x), [Sanctum](https://laravel.com/docs/13.x/sanctum), [deployment](https://laravel.com/docs/13.x/deployment).
 
 Windows setup references: [Laragon terminal](https://laragon.org/docs/terminal), [Laragon PATH integration](https://laragon.org/docs/isolated), [VS Code Windows installation](https://code.visualstudio.com/docs/setup/windows), [integrated terminal](https://code.visualstudio.com/docs/terminal/getting-started).
+
+The standalone [AESSS User Management module](modules/aesss-user-management/README.md)
+includes its own Laravel routes, migrations, views, tests and setup instructions.
